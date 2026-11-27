@@ -1,0 +1,18 @@
+{
+  // nortap in front of any website: agents pay, humans pass straight through to your origin.
+  "name": "nortap-gate",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // mppx lazily imports the MCP SDK for MCP payments; nortap doesn't use them.
+  "alias": { "@modelcontextprotocol/sdk/types.js": "./src/mcp-stub.ts" },
+  // Put the Worker on your site's route so it sees every request before your origin:
+  // "routes": [{ "pattern": "example.com/*", "zone_name": "example.com" }],
+  "vars": {
+    "NORTAP_RECIPIENT": "0xYOUR_ADDRESS",
+    "NORTAP_TESTNET": "true",
+    "NORTAP_PRICE": "0.001"
+    // "ORIGIN_URL": "https://origin.example.com" // only if the Worker is not on the site's own route
+  }
+  // Secrets (never in this file): wrangler secret put MPP_SECRET_KEY
+}

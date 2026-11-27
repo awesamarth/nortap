@@ -1,0 +1,94 @@
+{
+  "name": "nortap",
+  "version": "0.1.0",
+  "description": "Charge AI agents (not humans) to read your website, with HTTP 402 payments over MPP and x402.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "mpp",
+    "x402",
+    "http-402",
+    "ai-agents",
+    "pay-per-crawl",
+    "tempo",
+    "paywall",
+    "middleware"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "README.md"
+  ],
+  "bin": {
+    "nortap": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./next": {
+      "types": "./dist/adapters/next.d.ts",
+      "default": "./dist/adapters/next.js"
+    },
+    "./hono": {
+      "types": "./dist/adapters/hono.d.ts",
+      "default": "./dist/adapters/hono.js"
+    },
+    "./express": {
+      "types": "./dist/adapters/express.d.ts",
+      "default": "./dist/adapters/express.js"
+    },
+    "./fetch": {
+      "types": "./dist/adapters/fetch.d.ts",
+      "default": "./dist/adapters/fetch.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "agentskills": {
+    "nortap": "./skills/nortap"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "agents:update": "bun scripts/update-agents.ts",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "dependencies": {
+    "mppx": "^0.22.1",
+    "viem": "^2.57.19"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "hono": ">=4",
+    "express": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "next": "^16.4.6",
+    "hono": "^4.13.23",
+    "express": "^5.3.0"
+  }
+}

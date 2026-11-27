@@ -1,0 +1,8 @@
+{
+  "name": "nortap-cloudflare-worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "dependencies": { "nortap": "workspace:*" },
+  "devDependencies": { "wrangler": "^4" }
+}
