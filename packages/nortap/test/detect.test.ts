@@ -61,6 +61,12 @@ describe('protocol signals', () => {
       'signature-agent',
     )
   })
+  test('AgentCash: generic UA, identified by X-Client-Id / X-Wallet-Address', () => {
+    const d = detect(req({ 'user-agent': 'node', 'x-client-id': 'agentcash@0.17.1' }))
+    expect(d).toMatchObject({ signal: 'client-header', token: 'agentcash' })
+    expect(detect(req({ 'user-agent': 'node', 'x-wallet-address': '0xabc' }))?.signal).toBe('client-header')
+    expect(detect(req({ 'user-agent': 'node' }))).toBeUndefined()
+  })
   test('bearer auth from a browser is human', () => {
     expect(detect(req({ 'user-agent': CHROME, authorization: 'Bearer abc' }))).toBeUndefined()
   })

@@ -83,10 +83,10 @@ picks one it supports.
 nortap assumes agents act in good faith and identify themselves. A request counts as an agent when:
 
 - its User-Agent contains a token from the bundled list, taken from
-  [ai-robots-txt](https://github.com/ai-robots-txt/ai.robots.txt) (208 tokens, including `Claude-Agent`,
+  [ai-robots-txt](https://github.com/ai-robots-txt/ai.robots.txt) (209 tokens, including `Claude-Agent`,
   `Claude-Code`, `HatchFeed`, `Perplexity-User`, `Google-Agent`, …) and matched on token boundaries, or
-- it carries MPP/x402 headers (`Authorization: Payment`, `PAYMENT-SIGNATURE`, `Accept-Payment`), or
-  Web Bot Auth's `Signature-Agent`.
+- it carries MPP/x402 headers (`Authorization: Payment`, `PAYMENT-SIGNATURE`, `Accept-Payment`),
+  Web Bot Auth's `Signature-Agent`, or a paying client's `X-Client-Id` / `X-Wallet-Address` (e.g. AgentCash).
 
 It does not try to catch scrapers that disguise themselves as browsers. Googlebot and bingbot are
 not charged unless you add them. Link-preview fetchers (`facebookexternalhit`) are allowed free by

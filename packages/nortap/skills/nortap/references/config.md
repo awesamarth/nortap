@@ -37,6 +37,8 @@ export const nortapConfig: NortapConfig = {
 2. The User-Agent matches a bundled token list (from github.com/ai-robots-txt/ai.robots.txt plus a few
    extras such as `mppx`). Matching is case-insensitive and on token boundaries.
 3. `Accept-Payment` (MPP-aware clients) or `Signature-Agent` (Web Bot Auth) headers.
+4. Paying clients that send a generic User-Agent but identify themselves with `X-Client-Id`
+   (a known token, e.g. `agentcash@0.17.1`) or `X-Wallet-Address`.
 
 Everything else is treated as human. Search engine crawlers such as Googlebot and bingbot aren't in
 the list. To charge them, add them with `agents.include`.

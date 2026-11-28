@@ -13,7 +13,8 @@ export const nortapConfig: NortapConfig = {
   // Where agents can pay. Every option appears in the 402.
   payments: [
     tempo({ recipient, testnet }),
-    baseSepolia({ recipient }), // uses https://x402.org/facilitator
+    // Base Sepolia only on testnet. On mainnet, add tempoFacilitator() (needs TEMPO_API_KEY) for USDC on Base.
+    ...(testnet ? [baseSepolia({ recipient })] : []),
   ],
   // Per-path prices; `false` makes a path free for agents.
   // routes: { '/blog/*': '0.002', '/pricing': false },

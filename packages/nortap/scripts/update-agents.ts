@@ -11,6 +11,7 @@ type Entry = { operator?: string; function?: string; description?: string }
 /** Tokens not (yet) in ai-robots-txt that identify agents acting in good faith. */
 const EXTRA: Record<string, { operator: string; category: string }> = {
   mppx: { operator: 'mppx CLI (Tempo / wevm)', category: 'AI Agents' },
+  agentcash: { operator: 'AgentCash (agentcash.dev)', category: 'AI Agents' },
   AIAgent: { operator: 'Generic agent marker (e.g. `mppx/x.y AIAgent/claude-code`)', category: 'AI Agents' },
 }
 

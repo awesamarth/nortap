@@ -10,6 +10,8 @@ export type AgentSignal =
   | 'accept-payment'
   /** The request is signed with Web Bot Auth (`Signature-Agent` header). */
   | 'signature-agent'
+  /** A paying client identified itself with `X-Client-Id` or `X-Wallet-Address` (e.g. AgentCash). */
+  | 'client-header'
   /** A custom `agents.detect` function said so. */
   | 'custom'
 
@@ -35,7 +37,8 @@ export type DetectOptions = {
   tokens?: readonly string[]
   /**
    * Treat requests carrying MPP/x402 headers (`Authorization: Payment`, `Payment-Authorization`,
-   * `PAYMENT-SIGNATURE`, `Accept-Payment`) or Web Bot Auth `Signature-Agent` as agents.
+   * `PAYMENT-SIGNATURE`, `Accept-Payment`), Web Bot Auth `Signature-Agent`, or a paying client's
+   * `X-Wallet-Address` / known `X-Client-Id` (e.g. `agentcash@0.17.1`) as agents.
    * Default: `true`.
    */
   protocolSignals?: boolean
@@ -100,8 +103,13 @@ export function createDetector(options: DetectOptions = {}) {
     }
     const ua = matchUserAgent(headers.get('user-agent') ?? '')
     if (ua) return ua
-    if (protocolSignals && headers.has('accept-payment')) return { signal: 'accept-payment' }
-    if (protocolSignals && headers.has('signature-agent')) return { signal: 'signature-agent' }
+    if (!protocolSignals) return undefined
+    if (headers.has('accept-payment')) return { signal: 'accept-payment' }
+    if (headers.has('signature-agent')) return { signal: 'signature-agent' }
+    // Some paying clients send a generic User-Agent (e.g. `node`) but name themselves in X-Client-Id.
+    const client = matchUserAgent(headers.get('x-client-id') ?? '')
+    if (client) return { ...client, signal: 'client-header' }
+    if (headers.has('x-wallet-address') || headers.has('x-solana-wallet-address')) return { signal: 'client-header' }
     return undefined
   }
 }
