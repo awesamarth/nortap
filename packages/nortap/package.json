@@ -19,7 +19,8 @@
     "dist",
     "src",
     "skills",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "bin": {
     "nortap": "./dist/cli.js"

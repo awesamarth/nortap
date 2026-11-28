@@ -1,0 +1,27 @@
+name: Update agent list
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run agents:update
+      - run: bun run test
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/update-agents
+          commit-message: 'chore: update agent list from ai-robots-txt'
+          title: 'chore: update agent list from ai-robots-txt'
+          body: Weekly refresh of `packages/nortap/src/data/agents.ts` from https://github.com/ai-robots-txt/ai.robots.txt.
+          add-paths: packages/nortap/src/data/agents.ts
