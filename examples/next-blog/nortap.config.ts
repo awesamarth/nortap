@@ -1,5 +1,8 @@
 import { baseSepolia, tempo, type NortapConfig } from 'nortap'
 
+const USDC_E = '0x20C000000000000000000000b9537d11c60E8b50' // USDC.e on Tempo mainnet
+const OUSD = '0x20c0000000000000000000006a37DA5C996874BE' // OUSD on Tempo mainnet
+
 const recipient = process.env.NORTAP_RECIPIENT!
 const testnet = process.env.NORTAP_TESTNET === 'true'
 
@@ -12,7 +15,8 @@ export const nortapConfig: NortapConfig = {
   price: '0.001',
   // Where agents can pay. Every option appears in the 402.
   payments: [
-    tempo({ recipient, testnet }),
+    // USDC.e first: some clients (e.g. AgentCash) only pay USDC.e and only try the first Tempo offer.
+    tempo({ recipient, testnet, ...(testnet ? {} : { currencies: [USDC_E, OUSD] }) }),
     // Base Sepolia only on testnet. On mainnet, add tempoFacilitator() (needs TEMPO_API_KEY) for USDC on Base.
     ...(testnet ? [baseSepolia({ recipient })] : []),
   ],
