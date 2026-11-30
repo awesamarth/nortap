@@ -1,9 +1,18 @@
 {
   "name": "nortap",
   "version": "0.1.0",
-  "description": "Charge AI agents (not humans) to read your website, with HTTP 402 payments over MPP and x402.",
+  "description": "Free for humans. Paid for agents. Middleware for per-page payments over MPP and x402.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awesamarth/nortap.git",
+    "directory": "packages/nortap"
+  },
+  "homepage": "https://github.com/awesamarth/nortap",
+  "bugs": {
+    "url": "https://github.com/awesamarth/nortap/issues"
+  },
   "keywords": [
     "mpp",
     "x402",

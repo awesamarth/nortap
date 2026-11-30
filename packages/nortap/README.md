@@ -1,9 +1,6 @@
 # nortap
 
-**Charge AI agents, not humans, to read your website.**
-
-Patron lets readers tip the sites their agents read. nortap is the other side of that: the site sets
-a price and agents pay before they read.
+**Free for humans. Paid for agents.**
 
 nortap is a small middleware. When a request comes from an AI agent that identifies itself
 (`Claude-User`, `ClaudeBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, Meta Muse's `HatchFeed`, …),
