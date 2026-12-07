@@ -416,6 +416,11 @@ export const knownAgents: readonly KnownAgent[] = [
     "category": "AI Data Providers"
   },
   {
+    "token": "FreeSerpAIBot",
+    "operator": "Unclear at this time.",
+    "category": "AI Search Crawlers"
+  },
+  {
     "token": "FriendlyCrawler",
     "operator": "Unknown",
     "category": "We are using the data from the crawler to build datasets for machine learning experiments."
@@ -934,6 +939,16 @@ export const knownAgents: readonly KnownAgent[] = [
     "token": "Sidetrade indexer bot",
     "operator": "Sidetrade",
     "category": "Extracts data for a variety of uses including training AI."
+  },
+  {
+    "token": "Sofya-User",
+    "operator": "Sofya",
+    "category": "Web search, fetch, extract and research API for AI agents."
+  },
+  {
+    "token": "SofyaBot",
+    "operator": "Sofya",
+    "category": "Web search, fetch, extract and research API for AI agents."
   },
   {
     "token": "Spider",
